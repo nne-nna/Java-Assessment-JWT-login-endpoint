@@ -1,0 +1,24 @@
+### 1. Log in as admin - copy the "token" value from the response
+POST http://localhost:8082/login
+Content-Type: application/json
+
+{
+  "email": "admin@xbs.com",
+  "password": "password123"
+}
+
+### 2. Call the protected endpoint. Paste the token from step 1 in place of TOKEN_HERE
+GET http://localhost:8082/profile
+Authorization: Bearer TOKEN_HERE
+
+### 3. Try /profile with no token at all, should be blocked
+GET http://localhost:8082/profile
+
+### 4. Try logging in with the wrong password, should fail
+POST http://localhost:8082/login
+Content-Type: application/json
+
+{
+  "email": "admin@xbs.com",
+  "password": "wrongpassword"
+}
